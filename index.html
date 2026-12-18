@@ -7,6 +7,7 @@
 <link rel="icon" href="assets/universe.svg">
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
+<script src="analytics.js" defer></script>
 </head>
 <body>
 <div class="sky" id="home">
@@ -76,5 +77,18 @@
 </div>
 <audio controls preload="none" src="assets/orbit.wav"></audio>
 </section>
-<footer>Made with ♥ for us</footer>
+<footer>Made with ♥ for us
+<section class="privacy" aria-label="Privacy">
+<strong>Privacy</strong>
+<p>Analytics is off by default. When the controls are available, Allow lets us count page views by screen size (compact or wide). Decline stops future counts. Your choice stays in this browser. We keep only totals, without visitor IDs or visit histories.</p>
+<p>Even with analytics off, hosting providers may log IP addresses and request details for security and troubleshooting.</p>
+</section>
+<aside id="analytics" aria-label="Optional analytics" hidden>
+<strong aria-live="polite">Optional analytics · <span>Off</span></strong>
+<p>Count anonymous page views by screen size? No location or visitor IDs. Change your choice in the footer anytime.</p>
+<button type="button" value="allow">Allow</button>
+<button type="button" value="decline">Decline</button>
+<p class="storage-warning" hidden>Your browser couldn’t save this choice. Check your site storage settings before reloading.</p>
+</aside>
+</footer>
 </body></html>
