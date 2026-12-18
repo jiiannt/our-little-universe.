@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Little Universe</title>
+<link rel="icon" href="assets/universe.svg">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<div class="sky" id="home">
+<header>
+<a href="#home" class="logo"><span>♡</span> Our Little Universe</a>
+<nav id="links"><a href="#home">Home</a><a href="#us">Our Story</a><a href="#memories">Memories</a><a href="#letter">Love Letter</a><a href="#playlist">Playlist</a></nav>
+<button class="music" aria-label="Play music" aria-pressed="false">♫</button>
+<button class="menu" aria-label="Menu" aria-controls="links" aria-expanded="false">☰</button>
+</header>
+<main>
+<div class="hero">
+<div class="intro">
+<!-- Ganti nama pasangan di sini -->
+<div class="names">Luna &amp; Milo</div>
+<h1>You &amp; Me,<br>My Favorite<br><em>Little Universe ♡</em></h1>
+<p>In a sky full of stars, I’d still pick you.<br>Every day, in every universe.</p>
+<a class="btn" href="#us">Open Our World <span>→</span></a>
+</div>
+<img class="scene" src="assets/dusk.svg" alt="A couple watching the sunset by the sea">
+</div>
+</main>
+</div>
+<section id="us">
+<h2>Together for</h2>
+<div class="count">
+<div><b id="years"></b>Years</div>♥<div><b id="months"></b>Months</div>♥<div><b id="days"></b>Days</div>
+</div>
+<p id="since"></p>
+</section>
+<section id="memories">
+<h2>Our Memories</h2>
+<!-- Ganti src, alt, dan caption foto -->
+<div class="row">
+<figure><img src="assets/sunset.svg" alt="Sunset by the sea"><figcaption>Our first sunset ♡</figcaption></figure>
+<figure><img src="assets/coffee.svg" alt="Two cups of coffee"><figcaption>Two lattes, one kiss</figcaption></figure>
+<figure><img src="assets/night.svg" alt="A moonlit night"><figcaption>Stayed up past midnight</figcaption></figure>
+</div>
+</section>
+<section id="letter">
+<h2>Love Letter</h2>
+<button class="envelope" aria-expanded="false" aria-controls="note" aria-label="Open or close letter">♥</button>
+<div class="hint">Tap to open ♡</div>
+<!-- Ganti isi surat dan nama -->
+<article id="note" hidden>Dear Luna,<p>I love our big adventures, but my favorite thing is still walking home with you, holding hands and arguing about what to eat.</p><p>Here’s to a lifetime of “just one more episode” and saving you the last bite.</p>Forever yours, Milo ♡</article>
+</section>
+<section id="things">
+<h2>Little Things I Love</h2>
+<!-- Ganti alasan favorit -->
+<div class="row">
+<p><b>☀</b>Your sleepy voice when you say good morning.</p>
+<p><b>♡</b>How you squeeze my hand twice to say “I love you.”</p>
+<p><b>♫</b>Your very serious kitchen dance moves.</p>
+</div>
+</section>
+<section>
+<h2>Random Love Message</h2>
+<p id="message" aria-live="polite">You’re my favorite notification ♡</p>
+<button class="btn" id="random">Send me love ♥</button>
+</section>
+<section id="playlist">
+<h2>Our Playlist</h2>
+<!-- Ganti judul dan lokasi lagu -->
+<div class="tracks">
+<button data-src="assets/orbit.wav">Strawberry Orbit</button>
+<button data-src="assets/moon.wav">Moonlight for Two</button>
+<button data-src="assets/cloud.wav">Cloud Nine</button>
+</div>
+<audio controls preload="none" src="assets/orbit.wav"></audio>
+</section>
+<footer>Made with ♥ for us</footer>
+</body></html>
