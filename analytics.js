@@ -1,15 +1,16 @@
 (() => {
   const productionEnabled = false;
   const productionEndpoint = 'https://visitor-analytics-vercel-demo.vercel.app/api/track';
-  const preview = location.origin === 'http://127.0.0.1:8081' &&
+  const preview = location.origin === 'http://127.0.0.1:8187' &&
     document.currentScript.dataset.collector === '/view';
   if (!preview && (!productionEnabled || location.protocol !== 'https:')) return;
   const endpoint = preview ? '/view' : productionEndpoint;
 
   const settings = document.querySelector('#analytics');
   const buttons = settings.querySelectorAll('button');
-  const preference = preview ? 'universe.analytics.v1:' : 'universe.analytics.production.v1:';
+  const preference = preview ? 'universe.location.preview.v3:' : 'universe.location.production.v3:';
   const key = preference + location.pathname.replace(/index\.html$/, '');
+  let requestKey;
   let delivery = 'idle';
   let allowed = false;
 
@@ -37,11 +38,11 @@
     delivery = 'sending';
     showStatus();
     try {
-      const device = matchMedia('(max-width: 740px)').matches ? 'compact' : 'wide';
+      requestKey ??= crypto.randomUUID();
       const response = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': preview ? 'text/plain' : 'application/json' },
-        body: preview ? device : JSON.stringify({ consent: true, screen_size: device }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ consent: true, location_consent: true, request_key: requestKey }),
         credentials: 'omit', keepalive: true,
         referrerPolicy: 'no-referrer', redirect: 'error', cache: 'no-store'
       });
