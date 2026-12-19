@@ -98,3 +98,6 @@ b{font-size:33px}
 
 .privacy{padding:0;max-width:560px;margin:20px auto 0;color:#604451;line-height:1.55}
 .privacy p{margin:6px 0 12px}
+
+#analytics button{min-height:44px;padding:8px 20px;border:1px solid #aa4f6a;border-radius:30px;color:#913d57}
+#analytics button[aria-pressed=true]{background:#913d57;color:white}

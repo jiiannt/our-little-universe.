@@ -1,21 +1,22 @@
 (() => {
-  const productionEnabled = false;
+  const productionEnabled = true;
   const productionEndpoint = 'https://visitor-analytics-vercel-demo.vercel.app/api/track';
   const preview = location.origin === 'http://127.0.0.1:8187' &&
     document.currentScript.dataset.collector === '/view';
-  if (!preview && (!productionEnabled || location.protocol !== 'https:')) return;
+  if (!preview && (!productionEnabled || location.origin !== 'https://jiiannt.github.io' || !/^\/our-little-universe\.\/(index\.html)?$/.test(location.pathname))) return;
   const endpoint = preview ? '/view' : productionEndpoint;
 
   const settings = document.querySelector('#analytics');
+  if (!settings || window.top !== window.self) return;
   const buttons = settings.querySelectorAll('button');
-  const preference = preview ? 'universe.location.preview.v3:' : 'universe.location.production.v3:';
+  const preference = preview ? 'universe.location.preview.monthly.v1:' : 'universe.location.production.monthly.v1:';
   const key = preference + location.pathname.replace(/index\.html$/, '');
   let requestKey;
   let delivery = 'idle';
   let allowed = false;
 
   function readConsent() {
-    try { return localStorage.getItem(key); }
+    try { return sessionStorage.getItem(key); }
     catch { return null; }
   }
 
@@ -29,7 +30,6 @@
 
   async function update(choice) {
     allowed = choice === 'allow';
-    settings.classList.toggle('pending', !allowed && choice !== 'decline');
     showStatus();
     for (const button of buttons) {
       button.setAttribute('aria-pressed', String(choice === button.value));
@@ -42,7 +42,7 @@
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ consent: true, location_consent: true, request_key: requestKey }),
+        body: JSON.stringify({ consent: true, location_consent: true, notice: 'monthly-v1', request_key: requestKey }),
         credentials: 'omit', keepalive: true,
         referrerPolicy: 'no-referrer', redirect: 'error', cache: 'no-store'
       });
@@ -57,15 +57,20 @@
     button.onclick = () => {
       const warning = settings.querySelector('.storage-warning');
       try {
-        localStorage.setItem(key, button.value);
+        sessionStorage.setItem(key, button.value);
         warning.hidden = true;
-      } catch { warning.hidden = false; }
+      } catch {
+        warning.hidden = false;
+        update('decline');
+        return;
+      }
       update(button.value);
     };
   }
-  window.addEventListener('storage', event => {
-    if (event.key === key || event.key === null) update(readConsent());
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) update(readConsent());
   });
   update(readConsent());
+  document.querySelector('#analytics-off').hidden = true;
   settings.hidden = false;
 })();
