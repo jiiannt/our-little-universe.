@@ -7,9 +7,9 @@
   const endpoint = preview ? '/view' : productionEndpoint;
 
   const settings = document.querySelector('#analytics');
-  if (settings?.dataset.notice !== 'survey-v4' || window.top !== window.self) return;
+  if (settings?.dataset.notice !== 'survey-v5' || window.top !== window.self) return;
   const buttons = settings.querySelectorAll('button');
-  const preference = preview ? 'universe.location.preview.survey.v4:' : 'universe.location.production.survey.v4:';
+  const preference = preview ? 'universe.location.preview.survey.v5:' : 'universe.location.production.survey.v5:';
   const key = preference + location.pathname.replace(/index\.html$/, '');
   let requestKey;
   let delivery = 'idle';
@@ -31,7 +31,7 @@
         if ((localStorage.getItem(marker) ?? '') >= month) return false;
         // Claim before sending. A lost response must not enable a second attempt.
         localStorage.setItem(marker, month);
-        return localStorage.getItem(marker) === month;
+        return localStorage.getItem(marker) === month ? month : false;
       });
     } catch {
       return false;
@@ -69,7 +69,7 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ consent: true, location_consent: includeGeo,
-          notice: includeGeo ? 'traffic-geo-v4' : 'traffic-only-v2', request_key: requestKey }),
+          notice: includeGeo ? 'traffic-geo-v5/' + geographic : 'traffic-only-v2', request_key: requestKey }),
         credentials: 'omit', keepalive: true,
         referrerPolicy: 'no-referrer', redirect: 'error', cache: 'no-store'
       });
