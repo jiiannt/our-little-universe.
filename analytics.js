@@ -7,9 +7,9 @@
   const endpoint = preview ? '/view' : productionEndpoint;
 
   const settings = document.querySelector('#analytics');
-  if (!settings || window.top !== window.self) return;
+  if (settings?.dataset.notice !== 'survey-v3' || window.top !== window.self) return;
   const buttons = settings.querySelectorAll('button');
-  const preference = preview ? 'universe.location.preview.traffic.v2:' : 'universe.location.production.traffic.v2:';
+  const preference = preview ? 'universe.location.preview.survey.v3:' : 'universe.location.production.survey.v3:';
   const key = preference + location.pathname.replace(/index\.html$/, '');
   let requestKey;
   let delivery = 'idle';
@@ -43,7 +43,7 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ consent: true, location_consent: choice === 'allow',
-          notice: choice === 'allow' ? 'traffic-geo-v2' : 'traffic-only-v2', request_key: requestKey }),
+          notice: choice === 'allow' ? 'traffic-geo-v3' : 'traffic-only-v2', request_key: requestKey }),
         credentials: 'omit', keepalive: true,
         referrerPolicy: 'no-referrer', redirect: 'error', cache: 'no-store'
       });
