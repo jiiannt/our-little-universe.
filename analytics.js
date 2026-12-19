@@ -7,9 +7,9 @@
   const endpoint = preview ? '/view' : productionEndpoint;
 
   const settings = document.querySelector('#analytics');
-  if (settings?.dataset.notice !== 'survey-v3' || window.top !== window.self) return;
+  if (settings?.dataset.notice !== 'survey-v4' || window.top !== window.self) return;
   const buttons = settings.querySelectorAll('button');
-  const preference = preview ? 'universe.location.preview.survey.v3:' : 'universe.location.production.survey.v3:';
+  const preference = preview ? 'universe.location.preview.survey.v4:' : 'universe.location.production.survey.v4:';
   const key = preference + location.pathname.replace(/index\.html$/, '');
   let requestKey;
   let delivery = 'idle';
@@ -18,6 +18,24 @@
   function readConsent() {
     try { return sessionStorage.getItem(key); }
     catch { return null; }
+  }
+
+  // Only one non-identifying month marker is retained. Never transmit it.
+  // This reduces ordinary reloads, not deliberate resets or multiple devices.
+  const marker = (preview ? 'demo' : 'production') + ':our-little-universe:geo-month';
+  async function claimGeography() {
+    try {
+      return await navigator.locks.request(marker, { ifAvailable: true }, lock => {
+        if (!lock || readConsent() !== 'allow') return false;
+        const month = new Date().toISOString().slice(0, 7);
+        if ((localStorage.getItem(marker) ?? '') >= month) return false;
+        // Claim before sending. A lost response must not enable a second attempt.
+        localStorage.setItem(marker, month);
+        return localStorage.getItem(marker) === month;
+      });
+    } catch {
+      return false;
+    }
   }
 
   function showStatus() {
@@ -38,12 +56,20 @@
     delivery = 'sending';
     showStatus();
     try {
+      const geographic = choice === 'allow' && await claimGeography();
+      const current = readConsent();
+      if (!allowed || (current !== 'allow' && current !== 'traffic')) {
+        delivery = 'idle';
+        showStatus();
+        return;
+      }
+      const includeGeo = geographic && current === 'allow';
       requestKey ??= crypto.randomUUID();
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ consent: true, location_consent: choice === 'allow',
-          notice: choice === 'allow' ? 'traffic-geo-v3' : 'traffic-only-v2', request_key: requestKey }),
+        body: JSON.stringify({ consent: true, location_consent: includeGeo,
+          notice: includeGeo ? 'traffic-geo-v4' : 'traffic-only-v2', request_key: requestKey }),
         credentials: 'omit', keepalive: true,
         referrerPolicy: 'no-referrer', redirect: 'error', cache: 'no-store'
       });
