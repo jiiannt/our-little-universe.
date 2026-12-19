@@ -9,7 +9,7 @@
   const settings = document.querySelector('#analytics');
   if (!settings || window.top !== window.self) return;
   const buttons = settings.querySelectorAll('button');
-  const preference = preview ? 'universe.location.preview.monthly.v1:' : 'universe.location.production.monthly.v1:';
+  const preference = preview ? 'universe.location.preview.traffic.v2:' : 'universe.location.production.traffic.v2:';
   const key = preference + location.pathname.replace(/index\.html$/, '');
   let requestKey;
   let delivery = 'idle';
@@ -23,13 +23,13 @@
   function showStatus() {
     const labels = {
       idle: 'On', sending: 'On · Sending…', sent: 'On · View counted',
-      failed: 'On · View unconfirmed. Select Allow to retry.'
+      failed: 'On · View unconfirmed. Select your choice to retry.'
     };
     settings.querySelector('span').textContent = allowed ? labels[delivery] : 'Off';
   }
 
   async function update(choice) {
-    allowed = choice === 'allow';
+    allowed = choice === 'allow' || choice === 'traffic';
     showStatus();
     for (const button of buttons) {
       button.setAttribute('aria-pressed', String(choice === button.value));
@@ -42,7 +42,8 @@
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ consent: true, location_consent: true, notice: 'monthly-v1', request_key: requestKey }),
+        body: JSON.stringify({ consent: true, location_consent: choice === 'allow',
+          notice: choice === 'allow' ? 'traffic-geo-v2' : 'traffic-only-v2', request_key: requestKey }),
         credentials: 'omit', keepalive: true,
         referrerPolicy: 'no-referrer', redirect: 'error', cache: 'no-store'
       });

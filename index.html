@@ -7,7 +7,7 @@
 <link rel="icon" href="assets/universe.svg">
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
-<script src="analytics.js?v=monthly-v1" defer></script>
+<script src="analytics.js?v=traffic-v2" defer></script>
 </head>
 <body>
 <div class="sky" id="home">
@@ -83,10 +83,12 @@
 <p id="analytics-off">Visitor analytics is disabled. This website does not record your location.</p>
 <div id="analytics" hidden>
 <strong aria-live="polite">Optional analytics · <span>Off</span></strong>
-<p>May we count this and future page views in this tab by approximate country and city? Only after you allow it, Vercel estimates them from your internet connection. Estimates can be wrong and a city may be missing. Declining has no effect on the site.</p>
-<p>We store monthly counts in Supabase without IP addresses, GPS coordinates, names or browsing histories. A temporary random page key prevents duplicate counts. We remember your choice in this tab. Choose Decline here to stop future counts. We cannot undo a view already combined with others.</p>
-<p>Only administrators can see reviewed, rounded groups of at least 100 views, at least seven days after month end. Views can repeat. Small audiences may still be identifiable, so reports may be withheld entirely. Source counts expire 30 days after month end and reports after 12 months.</p>
-<button type="button" value="allow">Allow</button>
+<p>May we count this page view and future views in this tab? Administrators see anonymous live totals, today’s count (UTC) and changes every five seconds. We keep a running total and replace the daily count each day.</p>
+<p>Choose Traffic only to count without location. Traffic and geography also includes Vercel’s approximate country and city estimates from your connection in monthly reports. Estimates can be wrong or missing. Neither choice affects the site.</p>
+<p>Our counters in Supabase contain no IP addresses, GPS coordinates, names or browsing histories. A temporary random page key helps prevent duplicates. We remember your choice in this tab. Changes apply to future views. Decline stops future submissions. We cannot undo an already counted view.</p>
+<p>Geographic reports require review and at least seven days after month end. Only administrators see rounded groups of at least 100 views. Views can repeat. Reports may be withheld if someone could be identified. Geographic source counts expire 30 days after month end and reports after 12 months.</p>
+<button type="button" value="traffic">Traffic only</button>
+<button type="button" value="allow">Traffic and geography</button>
 <button type="button" value="decline">Decline</button>
 <p class="storage-warning" hidden>We cannot save this preference. Counting is off.</p>
 </div>
