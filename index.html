@@ -7,7 +7,7 @@
 <link rel="icon" href="assets/universe.svg">
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
-<script src="analytics.js?v=survey-v5" defer></script>
+<script src="analytics.js?v=survey-v6" defer></script>
 </head>
 <body>
 <div class="sky" id="home">
@@ -82,10 +82,10 @@
 <section id="privacy" class="privacy" aria-label="Privacy">
 <strong>Privacy</strong>
 <p id="analytics-off">Visitor analytics is disabled. This website does not record your location.</p>
-<div id="analytics" data-notice="survey-v5" hidden>
+<div id="analytics" data-notice="survey-v6" hidden>
 <strong aria-live="polite">Optional analytics · <span>Off</span></strong>
 <p>For our optional audience survey, may we count this page view and future views in this tab? Administrators see anonymous live totals, today’s count (UTC) and changes every five seconds. We keep a running total and replace the daily count each day.</p>
-<p>Choose Traffic only to count without location. Traffic and geography also includes Vercel’s approximate country, region and city estimates from your connection in monthly reports. Estimates can be wrong or missing. Choose Decline to skip analytics entirely. All site features remain available.</p>
+<p>Choose Traffic only to count without location. Traffic and geography lets our server briefly use your IP address to estimate your country with MaxMind GeoLite2. We do not save your IP or send it to MaxMind. We include Vercel’s region and city estimates only when the country matches. Administrators can download approved monthly summaries as CSV. Estimates can be wrong or missing. Choose Decline to skip analytics entirely. All site features remain available.</p>
 <p>With geographic consent, we try to include geography once per browser profile each UTC month. We keep only the latest month (no identifier or location) in local storage until replaced or cleared. If the limit cannot be checked, only anonymous traffic is counted. Clearing storage or switching devices can affect this limit.</p>
 <p>Our counters in Supabase contain no IP addresses, GPS coordinates, names or browsing histories. We use a temporary random page key to prevent duplicates. For geography, the server also marks a shared duplicate filter for the UTC month. It contains no locations or visitor IDs. It may occasionally skip a valid view. The filter is scheduled for deletion at the first cleanup after month end. We remember your choice in this tab. Changes apply to future views. Decline stops future submissions. We cannot undo an already counted view.</p>
 <p>Geographic reports require review and at least seven days after month end. Only administrators see rounded groups of at least 100 views per country, region and city combination. Views can repeat. Reports may be withheld if someone could be identified. Geographic source counts expire 30 days after month end and reports after 12 months.</p>
