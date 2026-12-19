@@ -79,19 +79,8 @@
 <footer>Made with ♥ for us
 <section class="privacy" aria-label="Privacy">
 <strong>Privacy</strong>
-<p>Visitor analytics is disabled. This website does not record your location or your answer to the invitation.</p>
+<p>Visitor analytics is disabled. This website does not record your location.</p>
 <p>Even with analytics off, hosting providers may log IP addresses and request details for security and troubleshooting.</p>
 </section>
-<aside id="invitation" class="pending" aria-labelledby="invitation-question">
-<p id="invitation-question"><strong>Do you want to go to Thailand with me? ♡</strong></p>
-<button type="button">Yes</button>
-<button type="button">No</button>
-</aside>
-<script>
-  const invitation = document.getElementById('invitation');
-  for (const button of invitation.querySelectorAll('button')) {
-    button.addEventListener('click', () => { invitation.hidden = true; });
-  }
-</script>
 </footer>
 </body></html>
